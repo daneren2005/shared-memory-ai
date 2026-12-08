@@ -1,3 +1,4 @@
+import { createTestWorld } from '../test-world';
 import type {
 	EntityWorkerSystemCallbacks,
 	EntityWorkerSystemWorld,
@@ -34,7 +35,7 @@ function createAgent(): AttackBlocks {
 	};
 }
 
-const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+const world: EntityWorkerSystemWorld = createTestWorld();
 
 describe('scalar trader behavior fixture', () => {
 	const callbacks: EntityWorkerSystemCallbacks<ScalarTraderComponents> = {

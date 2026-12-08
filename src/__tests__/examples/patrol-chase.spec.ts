@@ -1,3 +1,4 @@
+import { createTestWorld } from '../test-world';
 import type {
 	EntityWorkerSystemCallbacks,
 	EntityWorkerSystemWorld,
@@ -14,11 +15,7 @@ import { AIControllerIndex, createPatrolChaseUpdate, PatrolChaseState } from './
 import type { PatrolChaseBlocks, PatrolChaseComponents } from './patrol-chase';
 import { AIStatus } from '../../index';
 
-const world: EntityWorkerSystemWorld = {
-	gameTime: 0,
-	elapsedTime: 1,
-	getString: () => '',
-};
+const world: EntityWorkerSystemWorld = createTestWorld();
 
 const callbacks: EntityWorkerSystemCallbacks<PatrolChaseComponents> = {
 	addComponent() {},

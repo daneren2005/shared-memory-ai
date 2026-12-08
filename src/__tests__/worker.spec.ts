@@ -1,3 +1,4 @@
+import { createTestWorld } from './test-world';
 import type {
 	BaseComponent,
 	ComponentMap,
@@ -27,11 +28,7 @@ interface TestBlocks extends EntityUpdateComponents<TestComponents> {
 	agent: Uint32Array
 }
 
-const world: EntityWorkerSystemWorld = {
-	gameTime: 100,
-	elapsedTime: 16,
-	getString: () => '',
-};
+const world: EntityWorkerSystemWorld = createTestWorld(100, 16);
 
 function createCallbacks(entityEvents: Array<[number, string]> = []): EntityWorkerSystemCallbacks<TestComponents> {
 	return {
@@ -99,10 +96,10 @@ describe('worker-native behavior primitives', () => {
 				seen.push(behavior.queries.get(name).byId.has(4));
 			},
 		});
-		behavior.update.init?.({ gameTime: 0, getString: () => '' }, undefined, [], { targets });
+		behavior.update.init?.(createTestWorld(), undefined, [], { targets });
 		const added = { entityId: 4, components: { target: new Float32Array(2) } };
 		targets.push(added);
-		behavior.update.queryChanged?.({ gameTime: 0, elapsedTime: 0, getString: () => '' }, 'targets', { added: [added], removed: [] }, createCallbacks([]));
+		behavior.update.queryChanged?.(createTestWorld(0, 0), 'targets', { added: [added], removed: [] }, createCallbacks([]));
 		expect(seen).toEqual([true]);
 	});
 

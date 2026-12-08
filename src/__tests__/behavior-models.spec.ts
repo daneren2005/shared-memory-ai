@@ -1,3 +1,4 @@
+import { createTestWorld } from './test-world';
 import type {
 	BaseComponent,
 	ComponentMap,
@@ -66,7 +67,7 @@ describe('finite state machine', () => {
 			createMemory: () => ({ state: 0, transitionChecks: 0 }),
 			run: action,
 		});
-		const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+		const world: EntityWorkerSystemWorld = createTestWorld();
 		const components = { value: new Float64Array(1) };
 
 		behavior.update.preRun?.(world, [{ entityId: 1, components }], {}, callbacks);
@@ -99,7 +100,7 @@ describe('behavior tree composites', () => {
 			createMemory: () => ({ ...createBehaviorTreeMemory(2), calls: new Uint32Array(2) }),
 			run: root,
 		});
-		const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+		const world: EntityWorkerSystemWorld = createTestWorld();
 		const components = { value: new Float64Array(1) };
 
 		behavior.update.preRun?.(world, [{ entityId: 1, components }], {}, callbacks);
@@ -122,7 +123,7 @@ describe('behavior tree composites', () => {
 			createMemory: () => ({ ...createBehaviorTreeMemory(1), calls: 0 }),
 			run: action,
 		});
-		const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+		const world: EntityWorkerSystemWorld = createTestWorld();
 		const components = { value: new Float64Array(1) };
 
 		behavior.update.preRun?.(world, [{ entityId: 1, components }], {}, callbacks);
@@ -165,7 +166,7 @@ describe('custom worlds', () => {
 			createMemory: () => ({ ...createBehaviorTreeMemory(1), selectedOption: -1, committedUntil: 0, picked: 0 }),
 			run: root,
 		});
-		const world: ModelWorld = { gameTime: 0, elapsedTime: 1, getString: () => '', threshold: 0.5 };
+		const world: ModelWorld = { ...createTestWorld(), threshold: 0.5 };
 		const components = { value: new Float64Array([0.2]) };
 
 		behavior.update.preRun?.(world, [{ entityId: 1, components }], {}, callbacks);
@@ -209,7 +210,7 @@ describe('utility selector', () => {
 			createMemory: () => ({ selectedOption: -1, committedUntil: 0, choices: [], scoreCalls: 0 }),
 			run: selectorAction,
 		});
-		const mutableWorld: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+		const mutableWorld: EntityWorkerSystemWorld = createTestWorld();
 		const components = { value: new Float64Array([0.8, 0.4]) };
 
 		behavior.update.preRun?.(mutableWorld, [{ entityId: 1, components }], {}, callbacks);

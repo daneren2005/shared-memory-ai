@@ -1,3 +1,4 @@
+import { createTestWorld } from '../test-world';
 import type { EntityWorkerSystemCallbacks, EntityWorkerSystemWorld } from '@daneren2005/shared-memory-ecs';
 
 import { AIStatus } from '../../index';
@@ -22,7 +23,7 @@ const callbacks: EntityWorkerSystemCallbacks<BehaviorTreeExampleComponents> = {
 describe('standard behavior-tree node example', () => {
 	it('exercises tasks, composites, random selection, and every decorator', () => {
 		const behavior = createStandardBehaviorTreeExample();
-		const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+		const world: EntityWorkerSystemWorld = createTestWorld();
 		const components: BehaviorTreeExampleBlocks = { status: new Uint32Array(1) };
 		behavior.update.preRun?.(world, [{ entityId: 1, components }], {}, callbacks);
 

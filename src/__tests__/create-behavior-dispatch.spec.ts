@@ -1,3 +1,4 @@
+import { createTestWorld } from './test-world';
 import type {
 	BaseComponent,
 	ComponentMap,
@@ -33,7 +34,7 @@ const callbacks: EntityWorkerSystemCallbacks<DispatchComponents> = {
 	createEntity() {},
 };
 
-const world: EntityWorkerSystemWorld = { gameTime: 0, elapsedTime: 1, getString: () => '' };
+const world: EntityWorkerSystemWorld = createTestWorld();
 
 // Two behaviors with distinct memory shapes, so a leaked memory object would surface as a type/shape mismatch.
 function countingBehavior(log: Array<string>): AIBehavior<DispatchComponents, DispatchBlocks, EntityWorkerSystemWorld, { count: number }> {
